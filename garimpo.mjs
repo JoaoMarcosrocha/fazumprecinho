@@ -11,7 +11,7 @@
 //   node garimpo.mjs --aprovar <id> <link> aprova uma sugestão com o seu link de afiliado
 //   node garimpo.mjs --descartar <id>      descarta uma sugestão
 import fs from "node:fs";
-import { lerFila, salvarFila } from "./lib/fila.mjs";
+import { lerFila, salvarFila, linkPermitido } from "./lib/fila.mjs";
 import { urlDeLogin, concluirLogin, consultarItens, extrairId, normalizar } from "./lib/ml.mjs";
 
 if (fs.existsSync(".env")) process.loadEnvFile(".env");
@@ -157,7 +157,7 @@ function mudarStatus(id, novo, link) {
   const o = fila.find((x) => x.id === id && x.status === "sugerida");
   if (!o) throw new Error(`Não achei a sugestão "${id}". Veja os ids com --sugestoes.`);
   if (novo === "pendente") {
-    if (!link || !/^https?:\/\//.test(link)) throw new Error("Informe o seu link de afiliado (começando com https://).");
+    if (!link || !linkPermitido(link)) throw new Error("Informe o seu link de afiliado: https e do Mercado Livre (meli.la ou mercadolivre.com.br).");
     o.link = link;
   }
   o.status = novo;

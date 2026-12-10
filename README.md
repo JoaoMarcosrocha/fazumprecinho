@@ -118,3 +118,10 @@ A pasta `marca/` tem a logo em SVG (editável) e PNG:
 - `logo-horizontal.png`: banner e capa.
 
 Cores: laranja `#FF5A36`, azul-escuro `#1E1B4B`, amarelo `#FFD23F`.
+
+## Segurança
+
+- **Credenciais só no `.env`** (token do bot, chave do Claude, App ID/Secret do Mercado Livre) e o login do garimpo em `.ml-token.json`. Os dois estão no `.gitignore` e nunca vão para o GitHub. Nunca cole esses valores em chats, prints ou issues; se vazar, gere outro (BotFather → `/mybots` → API Token → Revoke; DevCenter → renovar a Secret Key).
+- **Só links do Mercado Livre:** o bot recusa qualquer link que não seja `https` de `meli.la` ou `mercadolivre.com.br`, para o canal nunca publicar um link malicioso se a fila for alterada.
+- **Permissões mínimas no app do Mercado Livre:** só leitura de itens e métricas; sem acesso a mensagens, vendas ou faturamento.
+- **Dependências:** instale com `npm ci` (usa as versões travadas no `package-lock.json`) e confira com `npm audit`.
