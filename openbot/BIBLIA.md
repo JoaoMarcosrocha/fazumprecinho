@@ -1,4 +1,4 @@
-# Bíblia do estúdio — Ofertas Bot
+# Bíblia do estúdio — Faz Um Precinho
 
 Referência única do projeto. Todos os agentes do OpenBot leem este arquivo antes de cada tarefa e seguem o que está aqui. Se algo não está na Bíblia, o agente pergunta ao Showrunner, que pergunta ao humano.
 
@@ -8,7 +8,9 @@ Campos entre colchetes `[...]` precisam ser preenchidos por você antes de ligar
 
 ## 1. Objetivo
 
-Os vídeos não existem para ganhar seguidores. Eles existem para levar pessoas ao **canal de ofertas no Telegram** `[@nome_do_canal]`, onde o bot publica as ofertas de afiliado.
+Os vídeos não existem para ganhar seguidores. Eles existem para levar pessoas ao **canal de ofertas no Telegram** `@fazumprecinho`, onde o bot publica as ofertas de afiliado.
+
+**Marca:** Faz Um Precinho. O mesmo @ em todas as redes: `@fazumprecinho` no Telegram (t.me/fazumprecinho), TikTok, Instagram e YouTube. Escreva sempre "Faz Um Precinho", com as iniciais maiúsculas. O tom é o de quem pede desconto na feira: próximo, bem-humorado e sem exagero.
 
 Todo vídeo termina com o mesmo chamado: entrar no canal pelo link da bio.
 
@@ -35,7 +37,7 @@ O padrão é o formato 2D, que gasta menos tokens e renderiza mais rápido. Form
 
 ## 4. Personagens e identidade visual
 
-- **Personagens:** `[nome e descrição dos personagens da Nocti: aparência, jeito de falar, papel no vídeo]`
+- **Personagens:** `[nome e descrição dos personagens do canal: aparência, jeito de falar, papel no vídeo]`
 - **Voz de cada personagem (ElevenLabs):** `[id ou nome da voz]`
 - **Estilo:** 2D, vertical 1080×1920, `[paleta de cores]`, `[fonte das legendas]`
 - **Legendas:** grandes, no terço central, no máximo 2 linhas por vez
@@ -58,7 +60,7 @@ O padrão é o formato 2D, que gasta menos tokens e renderiza mais rápido. Form
 - O produto aparece até o segundo 5
 - Áudio sem cortes, com lip sync conferido
 - Legendas sem erros de português
-- Chamado final: "Link do canal na bio: ofertas todo dia no Telegram"
+- Chamado final: "Segue o Faz Um Precinho no Telegram: link na bio, ofertas todo dia"
 
 ## 7. Volume e ritmo
 

@@ -26,7 +26,7 @@ npm install
 Copy-Item .env.example .env
 ```
 
-Preencha `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`. Para um canal público, use `@nome_do_canal`; para um privado, use o id numérico que começa com `-100`.
+Preencha `TELEGRAM_BOT_TOKEN` e `TELEGRAM_CHAT_ID`. Para um canal público, use o @ do canal (o nosso é `@fazumprecinho`); para um privado, use o id numérico que começa com `-100`.
 
 **4. Conecte o Claude (opcional)**
 - Recomendado: rode `ant auth login` no terminal e faça login no navegador, com uma conta do Claude Console (é separada do claude.ai).
