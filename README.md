@@ -1,6 +1,10 @@
-# Bot de ofertas para Telegram
+# Faz Um Precinho
 
-Publica ofertas de afiliado do Mercado Livre num canal do Telegram, ao longo do dia, com intervalo aleatório e limite diário. O Claude escreve só a chamada de cada post; preço, desconto, cupom e link são montados pelo código, então nenhum número é inventado.
+![Faz Um Precinho](marca/logo-horizontal.png)
+
+Canal: [t.me/fazumprecinho](https://t.me/fazumprecinho)
+
+Bot de ofertas para Telegram. Publica ofertas de afiliado do Mercado Livre num canal do Telegram, ao longo do dia, com intervalo aleatório e limite diário. O Claude escreve só a chamada de cada post; preço, desconto, cupom e link são montados pelo código, então nenhum número é inventado.
 
 ## Como funciona
 
@@ -105,3 +109,12 @@ Rode o garimpo uma ou duas vezes por dia; não precisa mais que isso. Se a API r
 - **Garimpo testado só com dados de exemplo:** a chamada real à API depende do seu app no DevCenter.
 - **WhatsApp:** fica de fora de propósito. Bots não oficiais em número pessoal são a principal causa de banimento.
 - **Rodapé:** todo post tem `#publi link de afiliado`, para identificar a publicidade como o CONAR orienta. Não remova.
+
+## Marca
+
+A pasta `marca/` tem a logo em SVG (editável) e PNG:
+
+- `icone-640.png`: foto de perfil do canal, do bot e das redes (o Telegram recorta em círculo).
+- `logo-horizontal.png`: banner e capa.
+
+Cores: laranja `#FF5A36`, azul-escuro `#1E1B4B`, amarelo `#FFD23F`.

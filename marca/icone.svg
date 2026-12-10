@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#FF5A36"/>
+  <!-- etiqueta de preço inclinada -->
+  <g transform="rotate(-18 256 256)">
+    <path d="M150 168 H372 a28 28 0 0 1 28 28 V316 a28 28 0 0 1 -28 28 H150 L92 256 Z" fill="#FFFFFF"/>
+    <circle cx="140" cy="256" r="15" fill="#FF5A36"/>
+    <text x="278" y="292" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Arial,sans-serif" font-weight="900" font-size="104" fill="#1E1B4B" letter-spacing="-4">R$</text>
+  </g>
+  <!-- seta para baixo: o preço caiu -->
+  <g transform="translate(372 330)">
+    <circle r="62" fill="#1E1B4B"/>
+    <path d="M-14 -34 H14 V2 H34 L0 38 L-34 2 H-14 Z" fill="#FFD23F"/>
+  </g>
+</svg>

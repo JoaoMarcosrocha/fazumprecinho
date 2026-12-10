@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400">
+  <rect width="1200" height="400" fill="#FFF8F2"/>
+  <g transform="translate(40 40) scale(0.625)">
+    <rect width="512" height="512" rx="112" fill="#FF5A36"/>
+    <g transform="rotate(-18 256 256)">
+      <path d="M150 168 H372 a28 28 0 0 1 28 28 V316 a28 28 0 0 1 -28 28 H150 L92 256 Z" fill="#FFFFFF"/>
+      <circle cx="140" cy="256" r="15" fill="#FF5A36"/>
+      <text x="278" y="292" text-anchor="middle" font-family="'Arial Black','Segoe UI Black',Arial,sans-serif" font-weight="900" font-size="104" fill="#1E1B4B" letter-spacing="-4">R$</text>
+    </g>
+    <g transform="translate(372 330)">
+      <circle r="62" fill="#1E1B4B"/>
+      <path d="M-14 -34 H14 V2 H34 L0 38 L-34 2 H-14 Z" fill="#FFD23F"/>
+    </g>
+  </g>
+  <text x="400" y="190" font-family="'Arial Black','Segoe UI Black',Arial,sans-serif" font-weight="900" font-size="96" fill="#1E1B4B" letter-spacing="-3">Faz Um</text>
+  <text x="400" y="292" font-family="'Arial Black','Segoe UI Black',Arial,sans-serif" font-weight="900" font-size="96" fill="#FF5A36" letter-spacing="-3">Precinho</text>
+  <text x="404" y="340" font-family="'Segoe UI',Arial,sans-serif" font-weight="600" font-size="30" fill="#6B6680">ofertas todo dia no Telegram</text>
+</svg>

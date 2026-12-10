@@ -1,5 +1,5 @@
 {
-  "name": "ofertas-bot",
+  "name": "fazumprecinho",
   "version": "0.1.0",
   "private": true,
   "description": "Bot que publica ofertas de afiliado do Mercado Livre num canal do Telegram, com texto gerado pelo Claude.",
