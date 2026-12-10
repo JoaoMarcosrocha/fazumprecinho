@@ -1,0 +1,19 @@
+{
+  "name": "ofertas-bot",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Bot que publica ofertas de afiliado do Mercado Livre num canal do Telegram, com texto gerado pelo Claude.",
+  "type": "module",
+  "scripts": {
+    "status": "node bot.mjs --status",
+    "teste": "node bot.mjs --once --dry-run",
+    "postar": "node bot.mjs --once",
+    "rodar": "node bot.mjs --loop"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "latest"
+  }
+}

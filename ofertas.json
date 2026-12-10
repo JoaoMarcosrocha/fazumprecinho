@@ -1,0 +1,24 @@
+[
+  {
+    "id": "exemplo-1",
+    "titulo": "Fone de ouvido Bluetooth (EXEMPLO - troque pelos seus produtos)",
+    "link": "https://www.mercadolivre.com.br/SEU-LINK-DE-AFILIADO-AQUI",
+    "preco": 129.9,
+    "preco_original": 199.9,
+    "cupom": "",
+    "imagem": "",
+    "observacao": "Bateria de 30h segundo o anúncio, frete grátis",
+    "status": "pendente"
+  },
+  {
+    "id": "exemplo-2",
+    "titulo": "Air fryer 4L (EXEMPLO - troque pelos seus produtos)",
+    "link": "https://www.mercadolivre.com.br/SEU-LINK-DE-AFILIADO-AQUI",
+    "preco": 279,
+    "preco_original": 0,
+    "cupom": "CUPOM10",
+    "imagem": "",
+    "observacao": "",
+    "status": "pendente"
+  }
+]
