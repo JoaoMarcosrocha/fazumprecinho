@@ -1,2 +1,7 @@
 node_modules/
 .env
+.ml-token.json
+.ml-token.json.tmp
+garimpo-historico.json
+watchlist.json
+*.tmp

@@ -16,7 +16,7 @@ Todo vídeo termina com o mesmo chamado: entrar no canal pelo link da bio.
 
 Use somente estas fontes, nesta ordem de confiança:
 
-1. **`ofertas.json`**: a fila do bot do Telegram. Só ofertas que o humano aprovou e cujo link de afiliado ele colou. Nunca escreva nesse arquivo.
+1. **`ofertas.json`**: a fila do bot do Telegram. Use só ofertas com status `pendente` ou `postada`: essas o humano aprovou e colou o link de afiliado. Status `sugerida` é sugestão do garimpo ainda não aprovada; ignore. Nunca escreva nesse arquivo.
 2. **A página do anúncio no Mercado Livre**: ficha técnica, preço e fotos do vendedor, conferidos no dia da gravação.
 3. **Avaliações de compradores no próprio anúncio**: resuma o que se repete, sem copiar frases inteiras.
 4. **Reviews de terceiros (YouTube, blogs)**: só como pesquisa para entender o produto. Nunca reproduza trechos, imagens ou cortes de outros criadores.

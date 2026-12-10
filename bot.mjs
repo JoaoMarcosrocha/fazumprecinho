@@ -35,6 +35,7 @@ function status() {
   const conta = (s) => fila.filter((o) => (o.status ?? "pendente") === s).length;
   console.log(`Fila: ${cfg.arquivo}`);
   console.log(`  pendentes: ${conta("pendente")}  postadas: ${conta("postada")}  com erro: ${conta("erro")}`);
+  console.log(`  sugeridas pelo garimpo (esperando aprovação): ${conta("sugerida")}`);
   console.log(`  postadas hoje: ${postadasHoje(fila)} de ${cfg.maxDia}`);
   console.log(`  janela: ${cfg.inicio}h às ${cfg.fim}h, intervalo ${cfg.intMin}-${cfg.intMax} min`);
   console.log(`  Telegram configurado: ${cfg.token && cfg.chatId ? "sim" : "não"}`);

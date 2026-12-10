@@ -69,6 +69,30 @@ O `--loop` só funciona com o computador ligado e o terminal aberto. Para não d
 - `observacao`: o que o Claude pode usar na chamada. Ele é instruído a não inventar nada além disso.
 - Ofertas com problema (link de exemplo, sem preço) ficam com `status: "erro"` e o motivo aparece no `--status`. Depois de corrigir, volte o status para `pendente`.
 
+## Garimpo de ofertas (API oficial do Mercado Livre)
+
+O `garimpo.mjs` confere os preços de uma lista de produtos que você escolhe e coloca na fila, com status `sugerida`, os que entraram em oferta. O bot só publica `pendente`, então nada vai ao ar antes de você aprovar e colar o seu link de afiliado. Ele usa a API oficial, não acessa as páginas do site.
+
+**Configuração (uma vez):**
+
+1. Em [developers.mercadolivre.com.br](https://developers.mercadolivre.com.br), entre com a sua conta e crie um app em "Meus aplicativos". Cadastre uma redirect URI (por exemplo `https://localhost/retorno`; ela não precisa abrir nenhuma página).
+2. No `.env`, preencha `ML_CLIENT_ID`, `ML_CLIENT_SECRET` e `ML_REDIRECT_URI` (igual à cadastrada). Se o app não tiver PKCE ativado, use `ML_PKCE=nao`.
+3. Rode `node garimpo.mjs --login`, abra o link, autorize o app e copie a URL inteira para a qual o navegador foi levado. Depois rode `node garimpo.mjs --code "URL-COPIADA"`.
+   O token fica em `.ml-token.json`, fora do git, e é renovado sozinho. Se ficar 4 meses sem uso ou você trocar a senha, faça o login de novo.
+4. Copie `watchlist.exemplo.json` para `watchlist.json` e coloque os produtos que você quer observar: o link do anúncio ou o código `MLB...`. `alvo` (opcional) é o preço que já merece post. Links de página de catálogo (`/p/MLB...`) não funcionam: abra a página do vendedor e use o link do anúncio.
+
+**Quando um produto vira sugestão:** quando chega ao `alvo`, quando está `GARIMPO_DESCONTO_MIN`% (15) abaixo do preço original do anúncio, ou quando cai `GARIMPO_QUEDA_MIN`% (10) desde a última conferência.
+
+| Comando | O que faz |
+|---|---|
+| `node garimpo.mjs --dry-run` | Confere os preços e mostra o que sugeriria, sem gravar nada |
+| `node garimpo.mjs` | Confere e grava as sugestões na fila |
+| `node garimpo.mjs --sugestoes` | Lista as sugestões com o link do produto para gerar o seu link de afiliado |
+| `node garimpo.mjs --aprovar <id> <link>` | Aprova com o seu link de afiliado: vira `pendente` e o bot publica |
+| `node garimpo.mjs --descartar <id>` | Descarta a sugestão |
+
+Rode o garimpo uma ou duas vezes por dia; não precisa mais que isso. Se a API responder 403 em algum produto, o motivo costuma ser permissão do app: veja a página "Erro 403" da documentação.
+
 ## Custos e modelo
 
 - O modelo é o `claude-opus-5-5`, com esforço `low`, já que é um texto curto. Cada post custa uma fração de centavo de dólar.
@@ -76,6 +100,8 @@ O `--loop` só funciona com o computador ligado e o terminal aberto. Para não d
 
 ## Limitações conhecidas
 
-- **Links:** o bot não gera links de afiliado nem busca ofertas sozinho. Isso é feito no painel do programa. Uma busca automática de ofertas pode ser a próxima etapa.
+- **Links:** nada aqui gera links de afiliado. Não existe API pública para isso, então o link sai do painel do programa ou da extensão oficial. Ferramentas que geram links usando os cookies da sua sessão podem violar os termos e cair no antifraude.
+- **Garimpo:** só observa os produtos da sua lista, não varre o site inteiro. O preço publicado é o da última conferência, por isso o rodapé avisa que pode mudar.
+- **Garimpo testado só com dados de exemplo:** a chamada real à API depende do seu app no DevCenter.
 - **WhatsApp:** fica de fora de propósito. Bots não oficiais em número pessoal são a principal causa de banimento.
 - **Rodapé:** todo post tem `#publi link de afiliado`, para identificar a publicidade como o CONAR orienta. Não remova.

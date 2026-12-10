@@ -8,7 +8,9 @@
     "status": "node bot.mjs --status",
     "teste": "node bot.mjs --once --dry-run",
     "postar": "node bot.mjs --once",
-    "rodar": "node bot.mjs --loop"
+    "rodar": "node bot.mjs --loop",
+    "garimpo": "node garimpo.mjs",
+    "sugestoes": "node garimpo.mjs --sugestoes"
   },
   "engines": {
     "node": ">=20.12"
