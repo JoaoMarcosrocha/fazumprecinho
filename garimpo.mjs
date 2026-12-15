@@ -12,6 +12,7 @@
 //   node garimpo.mjs --descartar <id>      descarta uma sugestão
 import fs from "node:fs";
 import { lerFila, salvarFila, linkPermitido } from "./lib/fila.mjs";
+import { registrar } from "./lib/registro.mjs";
 import { urlDeLogin, concluirLogin, consultarItens, extrairId, normalizar } from "./lib/ml.mjs";
 
 if (fs.existsSync(".env")) process.loadEnvFile(".env");
@@ -83,12 +84,14 @@ async function garimpar() {
   const fila = lerFila(cfg.fila);
   const agora = new Date().toISOString();
   let novas = 0, atualizadas = 0;
+  const falhas = [], sugeridas = [];
 
   for (const [id, regra] of regras) {
     const item = itens.get(id);
     if (!item || item.erro) {
       const dica = item?.erro?.includes("404") ? " (link de página de catálogo /p/? use o link do anúncio)" : "";
       console.log(`⚠️ ${id}: não consegui consultar${item?.erro ? ` — ${item.erro}` : ""}${dica}`);
+      falhas.push({ item: id, erro: item?.erro ?? "sem resposta" });
       continue;
     }
     if (!item.ativo) {
@@ -128,10 +131,14 @@ async function garimpar() {
     } else {
       fila.push({ id: `${id}-${agora.slice(0, 10)}`, item_ml: id, link: "", cupom: "", ...dados, origem: "garimpo", status: "sugerida" });
       novas++;
+      sugeridas.push({ item: id, preco: item.preco, motivos });
       console.log(`★ ${item.titulo.slice(0, 60)} — ${reais(item.preco)}: ${motivos.join("; ")}`);
     }
   }
 
+  registrar("garimpo", "conferencia_de_precos", cfg.dryRun ? "simulado" : "ok", {
+    fonte: fixture ? "arquivo de teste" : "API oficial", observados: regras.size, novas, atualizadas, sugeridas, falhas,
+  });
   if (cfg.dryRun) {
     console.log(`\nSIMULAÇÃO: ${novas} nova(s) sugestão(ões), ${atualizadas} atualizada(s). Nada foi gravado.`);
     return;
@@ -162,23 +169,27 @@ function mudarStatus(id, novo, link) {
   }
   o.status = novo;
   salvarFila(cfg.fila, fila);
+  registrar("garimpo", novo === "pendente" ? "sugestao_aprovada" : "sugestao_descartada", "ok", { oferta: id, link: novo === "pendente" ? link : undefined });
   console.log(novo === "pendente" ? `Aprovada: ${o.titulo} entra na próxima publicação.` : `Descartada: ${o.titulo}`);
 }
 
 try {
   if (tem("--login")) {
     const url = urlDeLogin();
+    registrar("garimpo", "login_iniciado", "ok");
     console.log("1. Abra este link no navegador, entre com a SUA conta e autorize o app:\n");
     console.log(url);
     console.log('\n2. Você vai cair na sua redirect_uri. Copie a URL inteira da barra de endereço e rode:\n   node garimpo.mjs --code "URL-COPIADA"');
   } else if (tem("--code")) {
     const t = await concluirLogin(valor("--code") ?? "");
+    registrar("garimpo", "login_concluido", "ok", { usuario_ml: t.user_id });
     console.log(`Login concluído (usuário ${t.user_id}). O token fica em .ml-token.json, fora do git.`);
   } else if (tem("--sugestoes")) listarSugestoes();
   else if (tem("--aprovar")) mudarStatus(argv[argv.indexOf("--aprovar") + 1], "pendente", argv[argv.indexOf("--aprovar") + 2]);
   else if (tem("--descartar")) mudarStatus(valor("--descartar"), "descartada");
   else await garimpar();
 } catch (e) {
+  registrar("garimpo", "erro", "erro", { erro: e.message });
   console.error(`Erro: ${e.message}`);
   process.exitCode = 1;
 }

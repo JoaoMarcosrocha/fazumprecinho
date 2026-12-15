@@ -5,3 +5,5 @@ node_modules/
 garimpo-historico.json
 watchlist.json
 *.tmp
+registro.log
+registro.log.1

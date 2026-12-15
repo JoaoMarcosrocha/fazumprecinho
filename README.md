@@ -97,6 +97,16 @@ O `garimpo.mjs` confere os preços de uma lista de produtos que você escolhe e 
 
 Rode o garimpo uma ou duas vezes por dia; não precisa mais que isso. Se a API responder 403 em algum produto, o motivo costuma ser permissão do app: veja a página "Erro 403" da documentação.
 
+## Registro de auditoria
+
+Cada ação do bot e do garimpo vira uma linha em `registro.log` (fica só no seu computador, fora do git): post publicado ou com erro, oferta recusada e o motivo, conferência de preços, sugestão aprovada ou descartada, login do garimpo e erros.
+
+```powershell
+node bot.mjs --registro 30
+```
+
+O registro nunca guarda tokens, chaves, a Secret Key nem os códigos de login: campos com esses nomes são descartados e credenciais que apareçam dentro de mensagens de erro viram `[removido]`. Passando de 5 MB, o arquivo vira `registro.log.1` e um novo começa.
+
 ## Custos e modelo
 
 - O modelo é o `claude-opus-5-5`, com esforço `low`, já que é um texto curto. Cada post custa uma fração de centavo de dólar.
