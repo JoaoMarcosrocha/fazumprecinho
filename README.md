@@ -75,31 +75,31 @@ O `--loop` só funciona com o computador ligado e o terminal aberto. Para não d
 
 ## Garimpo de ofertas (API oficial do Mercado Livre)
 
-O `garimpo.mjs` confere os preços de uma lista de produtos que você escolhe e coloca na fila, com status `sugerida`, os que entraram em oferta. O bot só publica `pendente`, então nada vai ao ar antes de você aprovar e colar o seu link de afiliado. Ele usa a API oficial, não acessa as páginas do site.
+O `garimpo.mjs` busca os mais vendidos das categorias que você escolher, com nome, foto e página do produto, e coloca na fila com status `sugerida`. Depois ele pergunta a você, um produto por vez, o preço e o link de afiliado. O bot só publica `pendente`, então nada vai ao ar sem a sua aprovação.
+
+**Por que o preço é informado por você:** a API nega o preço de anúncios de outros vendedores (erro 403, testado em dezembro de 2026 com o app aprovado).
 
 **Configuração (uma vez):**
 
-1. Em [developers.mercadolivre.com.br](https://developers.mercadolivre.com.br), entre com a sua conta e crie um app em "Meus aplicativos". Cadastre uma redirect URI (por exemplo `https://localhost/retorno`; ela não precisa abrir nenhuma página).
+1. No [DevCenter](https://developers.mercadolivre.com.br/devcenter/), crie um app. A redirect URI precisa ser https e não pode ser `localhost`; a página deste repositório serve. Em permissões, deixe **Publicação e sincronização** e **Métricas do negócio** em *somente leitura* e o resto sem acesso.
 2. No `.env`, preencha `ML_CLIENT_ID`, `ML_CLIENT_SECRET` e `ML_REDIRECT_URI` (igual à cadastrada). Se o app não tiver PKCE ativado, use `ML_PKCE=nao`.
-3. Rode `node garimpo.mjs --login`, abra o link, autorize o app e copie a URL inteira para a qual o navegador foi levado. Depois rode `node garimpo.mjs --code "URL-COPIADA"`.
-   O token fica em `.ml-token.json`, fora do git, e é renovado sozinho. Se ficar 4 meses sem uso ou você trocar a senha, faça o login de novo.
-4. Copie `watchlist.exemplo.json` para `watchlist.json` e coloque os produtos que você quer observar: o link do anúncio ou o código `MLB...`. `alvo` (opcional) é o preço que já merece post. Links de página de catálogo (`/p/MLB...`) não funcionam: abra a página do vendedor e use o link do anúncio.
-
-**Quando um produto vira sugestão:** quando chega ao `alvo`, quando está `GARIMPO_DESCONTO_MIN`% (15) abaixo do preço original do anúncio, ou quando cai `GARIMPO_QUEDA_MIN`% (10) desde a última conferência.
+3. Rode `node garimpo.mjs --login`, abra o link, autorize o app e copie a URL inteira para a qual o navegador foi levado. Depois rode `node garimpo.mjs --code (Get-Clipboard -Raw)`.
+   O token fica em `.ml-token.json`, fora do git, e é renovado sozinho. Se ficar 4 meses sem uso, você trocar a senha ou mudar as permissões do app, faça o login de novo.
 
 | Comando | O que faz |
 |---|---|
-| `node garimpo.mjs --dry-run` | Confere os preços e mostra o que sugeriria, sem gravar nada |
-| `node garimpo.mjs` | Confere e grava as sugestões na fila |
-| `node garimpo.mjs --sugestoes` | Lista as sugestões com o link do produto para gerar o seu link de afiliado |
-| `node garimpo.mjs --aprovar <id> <link>` | Aprova com o seu link de afiliado: vira `pendente` e o bot publica |
-| `node garimpo.mjs --descartar <id>` | Descarta a sugestão |
+| `node garimpo.mjs` | Busca os mais vendidos e grava as sugestões na fila |
+| `node garimpo.mjs --revisar` | Abre cada produto e pergunta preço, cupom e link de afiliado |
+| `node garimpo.mjs --dry-run` | Busca e mostra, sem gravar nada |
+| `node garimpo.mjs --categorias MLB1648,MLB1246` | Usa outras categorias só desta vez |
+| `node garimpo.mjs --sugestoes` | Lista as sugestões esperando revisão |
+| `node garimpo.mjs --descartar <id>` | Descarta uma sugestão |
 
-Rode o garimpo uma ou duas vezes por dia; não precisa mais que isso. Se a API responder 403 em algum produto, o motivo costuma ser permissão do app: veja a página "Erro 403" da documentação.
+As categorias padrão ficam em `GARIMPO_CATEGORIAS`, no `.env`: `MLB1574` (casa), `MLB5726` (eletrodomésticos), `MLB1648` (informática), `MLB1246` (beleza), `MLB1000` (eletrônicos).
 
 ## Registro de auditoria
 
-Cada ação do bot e do garimpo vira uma linha em `registro.log` (fica só no seu computador, fora do git): post publicado ou com erro, oferta recusada e o motivo, conferência de preços, sugestão aprovada ou descartada, login do garimpo e erros.
+Cada ação do bot e do garimpo vira uma linha em `registro.log` (fica só no seu computador, fora do git): post publicado ou com erro, oferta recusada e o motivo, busca de mais vendidos, sugestão aprovada ou descartada, login do garimpo e erros.
 
 ```powershell
 node bot.mjs --registro 30
@@ -115,8 +115,7 @@ O registro nunca guarda tokens, chaves, a Secret Key nem os códigos de login: c
 ## Limitações conhecidas
 
 - **Links:** nada aqui gera links de afiliado. Não existe API pública para isso, então o link sai do painel do programa ou da extensão oficial. Ferramentas que geram links usando os cookies da sua sessão podem violar os termos e cair no antifraude.
-- **Garimpo:** só observa os produtos da sua lista, não varre o site inteiro. O preço publicado é o da última conferência, por isso o rodapé avisa que pode mudar.
-- **Garimpo testado só com dados de exemplo:** a chamada real à API depende do seu app no DevCenter.
+- **Garimpo:** sugere produtos populares, não descontos. A API não informa preço, então quem decide se é uma boa oferta é você, na página do produto. O preço publicado é o que você digitou, por isso revise perto da hora de publicar.
 - **WhatsApp:** fica de fora de propósito. Bots não oficiais em número pessoal são a principal causa de banimento.
 - **Rodapé:** todo post tem `#publi link de afiliado`, para identificar a publicidade como o CONAR orienta. Não remova.
 

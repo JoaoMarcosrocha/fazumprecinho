@@ -10,6 +10,7 @@
     "postar": "node bot.mjs --once",
     "rodar": "node bot.mjs --loop",
     "garimpo": "node garimpo.mjs",
+    "revisar": "node garimpo.mjs --revisar",
     "sugestoes": "node garimpo.mjs --sugestoes"
   },
   "engines": {
